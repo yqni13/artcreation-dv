@@ -15,11 +15,9 @@
         width: calc(100% - var(--view-nav-width) - $navbar-border);
         margin: 0 0 0 calc(var(--view-nav-width) + $navbar-border);
     }
-
     .artdv-author {
         width: calc(100% - var(--view-nav-width));
     }
-
     .artdv-about {
         p {
             margin: 0 15%;
@@ -75,7 +73,6 @@
             }
         }
     }
-
     .artdv-home {
         header {
             background-position: 50%;
@@ -84,7 +81,6 @@
             height: 80vh;
         }
     }
-
     .artdv-admin {
         .artdv-admin-content {
             flex-direction: row;
@@ -108,7 +104,6 @@
             aspect-ratio: none;
         }
     }
-
     .artdv-adminassetsdetail,
     .artdv-admingallerydetail,
     .artdv-adminnewsdetail {
@@ -125,7 +120,6 @@
             }
         }
     }
-
     .artdv-adminassetslist,
     .artdv-adminnewslist,
     .artdv-admingallerylist {
@@ -153,7 +147,6 @@
             }
         }
     }
-
     .artdv-gallerydetails {
         .artdv-gallerydetails-content {
             margin: calc(sass.$comp-padding-medium + sass.$comp-padding-small) 0!important;
@@ -172,14 +165,12 @@
             width: 45%!important;
         }
     }
-
     .artdv-faq {
         .artdv-faq-wrapper {
             width: 60%;
             max-width: 700px;
         }
     }
-
     .artdv-archive {
         .artdv-archive-content {
             margin: sass.$comp-padding-big;
@@ -198,13 +189,11 @@
             }
         }
     }
-
     .artdv-login {
         .artdv-author {
             bottom: 0;
         }
     }
-
     .artdv-imprint {
         .artdv-imprint-content {
             justify-content: center;
@@ -212,7 +201,6 @@
             max-width: 700px;
         }
     }
-
     .artdv-prints {
         .artdv-prints-overview {
             width: 50%;
@@ -244,7 +232,6 @@
             }
         }
     }
-
     .artdv-privacy {
         .artdv-privacy-content {
             justify-content: center;
@@ -252,13 +239,11 @@
             max-width: 700px;
         }
     }
-
     .artdv-selectgalleryitem {
         .artdv-selectgalleryitem-modal-wrapper {
             width: calc(((100vw - (sass.$border-width3 * 2)) / 7) - (sass.$border-width2 * 2) - (sass.$space5 * 2));
         }
     }
-
     .artdv-shipping {
         .artdv-shipping-block {
             h2 {
@@ -284,7 +269,6 @@
             }
         }
     }
-
     .artdv-support {
         .artdv-support-content {
             .artdv-support-category i {
@@ -319,7 +303,6 @@
             }
         }
     }
-
     artdv-carousel {
         .artdv-carousel-wrapper {
             padding: sass.$space50 0;
@@ -345,11 +328,9 @@
             }
         }
     }
-
     #artdv-snackbar-container-wrapper {
         margin: sass.$space25;
     }
-
     .artdv-nav-bar {
         height: 100vh;
         width: var(--view-nav-width);
@@ -365,7 +346,6 @@
             }
         }
     }
-
     artdv-imgpreload {
         .artdv-gallery-cards-wrapper {
             img {
@@ -382,7 +362,6 @@
             }
         }
     }
-
     footer {
         margin: 0 0 0 var(--view-nav-width);
         width: calc(100% - var(--view-nav-width));
@@ -418,7 +397,6 @@
             }
         }
     }
-
     @media screen and (height > 1000px) {
         .artdv-admin {
             .artdv-admin-content {
@@ -455,7 +433,6 @@
             }
         }
     }
-
     @media screen and (height <= 600px) {
         .artdv-gallerydetails {
             .artdv-gallerydetails-img {
@@ -1271,7 +1248,7 @@
         border-bottom: 2px solid var(--theme-nav-border);
 
         ul {
-            flex-direction: row-reverse;
+            flex-direction: row;
             padding: 0;
 
             li {
