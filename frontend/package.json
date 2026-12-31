@@ -1,9 +1,9 @@
 {
   "name": "artcreation-dv",
-  "version": "0.0.0",
+  "version": "3.0.5",
   "scripts": {
     "ng": "ng",
-    "start": "node set-env.dev.ts && ng serve --open",
+    "start:dev": "node set-env.dev.ts && ng serve --open",
     "start-local-ssl": "node set-env.dev.ts && ng serve --ssl true --ssl-cert D:/Dokumente/GitHub/artcreation-dv/local_ssl/localhost.crt --ssl-key D:/Dokumente/GitHub/artcreation-dv/local_ssl/localhost.key --open",
     "start:stag": "node set-env.ts && ng serve --configuration staging",
     "start:prod": "node set-env.ts && ng serve --configuration production",
@@ -52,7 +52,7 @@
     "@types/express": "^4.17.21",
     "@types/node": "^22.13.9",
     "@types/underscore": "^1.13.0",
-    "angular-eslint": "22.6.0",
+    "angular-eslint": "22.8.0",
     "eslint": "^9.28.0",
     "istanbul-lib-instrument": "^6.0.3",
     "ts-node": "^10.9.2",

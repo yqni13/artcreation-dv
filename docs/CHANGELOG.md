@@ -1,8 +1,27 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/27}$
+
+$\textsf{[v3.0.2\ =>\ {\textbf{\color{brown}v3.0.5}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + set textarea resizing property to enable vertical resize only
+  + monitoring meta data
+- $\textsf{\color{red}Bugfix:}$ Display of scroll-to-top btn works now as expected. [Before: Scroll-to-top button was higher in order to "support" form and hiding elements.]
+
+<br>
+
+### $\textsf{\color{skyblue}2026/11/25}$
+
+$\textsf{[v3.0.0\ =>\ v3.0.2]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + dependency vulnerabilities within Angular v22
+  + consistent archive listed elements width
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/11/07}$
 
-$\textsf{[v2.0.9\ =>\ {\textbf{\color{brown}v3.0.0}]}}$ app
+$\textsf{[v2.0.9\ =>\ v3.0.0]}$ app
 - $\textsf{\color{green}Change:}$ Upgraded Angular framework from v21 to v22.
 
 <br>
