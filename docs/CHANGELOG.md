@@ -2,8 +2,10 @@
 
 ### $\textsf{\color{skyblue}2026/12/27}$
 
-$\textsf{[v3.0.2\ =>\ {\textbf{\color{brown}v3.0.4}]}}$ app
-- $\textsf{\color{orange}Patch:}$ Updated set textarea resizing property to enable vertical resize only.
+$\textsf{[v3.0.2\ =>\ {\textbf{\color{brown}v3.0.5}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + set textarea resizing property to enable vertical resize only
+  + monitoring meta data
 - $\textsf{\color{red}Bugfix:}$ Display of scroll-to-top btn works now as expected. [Before: Scroll-to-top button was higher in order to "support" form and hiding elements.]
 
 <br>

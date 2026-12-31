@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{goldenrod}{ARTCREATION-DV}}$
-### $\textsf{\color{brown}{v3.0.4}}$
+### $\textsf{\color{brown}{v3.0.5}}$
 
 <br><br>
 
@@ -305,8 +305,10 @@ $ npm run lint
 
 ### $\textsf{\color{forestgreen}last update:}$
 
-$\textsf{[v3.0.2\ =>\ {\textbf{\color{brown}v3.0.4}]}}$ app
-- $\textsf{\color{orange}Patch:}$ Updated set textarea resizing property to enable vertical resize only.
+$\textsf{[v3.0.2\ =>\ {\textbf{\color{brown}v3.0.5}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + set textarea resizing property to enable vertical resize only
+  + monitoring meta data
 - $\textsf{\color{red}Bugfix:}$ Display of scroll-to-top btn works now as expected. [Before: Scroll-to-top button was higher in order to "support" form and hiding elements.]
 
 <br>
