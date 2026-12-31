@@ -144,3 +144,8 @@ $closeX-size: 20px;
 .artdv-attachmentref-wrapper:has(.icon-CloseX:hover) { // Visualize red border on X hover.
     border: 2px solid sass.$color-validation-red;
 }
+
+.top-order {
+    z-index: 999;
+    backdrop-filter: blur(2px);
+}

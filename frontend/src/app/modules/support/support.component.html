@@ -26,7 +26,7 @@
 			}
 			<form [formGroup]="supportForm">
 				<!-- OPTION -->
-				<div class="artdv-support-form-wrapper-mid">
+				<div class="artdv-support-form-wrapper-mid top-order">
 					<span>{{('modules.support.form.fieldNames.option' | translate) + ':*'}}</span>
 					<artdv-selectinput
 						[formControl]="supportForm.get('option') | controlCast"
@@ -40,7 +40,7 @@
 				@if (opt !== '') {
 					<!-- FEEDBACK -->
 					@if (opt === TicketOptionEnum.FEEDBACK) {
-						<div class="artdv-support-form-wrapper-starrating">
+						<div class="artdv-support-form-wrapper-starrating top-order">
 							<artdv-starrating
 								[startValue]="defaultRatingValue"
 								[resetValue]="resetRatingValue()"
@@ -50,7 +50,7 @@
 					}
 					<!-- TITLE -->
 					@if (opt !== TicketOptionEnum.FEEDBACK) {
-						<div class="artdv-support-form-wrapper-mid">
+						<div class="artdv-support-form-wrapper-mid top-order">
 							<span>{{('modules.support.form.fieldNames.title' | translate) + ':*'}}</span>
 							<artdv-textinput
 								[inputType]="'text'"
@@ -61,7 +61,7 @@
 						</div>
 					}
 					<!-- EMAIL -->
-					<div class="artdv-support-form-wrapper-mid">
+					<div class="artdv-support-form-wrapper-mid top-order">
 						<span>{{('modules.support.form.fieldNames.email' | translate) + ':*'}}</span>
 						<artdv-textinput
 							[inputType]="'text'"
@@ -72,7 +72,7 @@
 					</div>
 					<!-- DEVICE -->
 					@if (opt !== TicketOptionEnum.FEEDBACK) {
-						<div class="artdv-support-form-wrapper-mid">
+						<div class="artdv-support-form-wrapper-mid top-order">
 							<span>{{('modules.support.form.fieldNames.device' | translate) + ':'}}</span>
 							<artdv-selectinput
 								[formControl]="supportForm.get('device') | controlCast"
@@ -85,7 +85,7 @@
 					}
 					<!-- OS -->
 					@if (opt !== TicketOptionEnum.FEEDBACK) {
-						<div class="artdv-support-form-wrapper-mid">
+						<div class="artdv-support-form-wrapper-mid top-order">
 							<span>{{('modules.support.form.fieldNames.os' | translate) + ':'}}</span>
 							<artdv-textinput
 								[inputType]="'text'"
@@ -97,7 +97,7 @@
 					}
 					<!-- BROWSER -->
 					@if (opt !== TicketOptionEnum.FEEDBACK) {
-						<div class="artdv-support-form-wrapper-mid">
+						<div class="artdv-support-form-wrapper-mid top-order">
 							<span>{{('modules.support.form.fieldNames.browser' | translate) + ':'}}</span>
 							<artdv-textinput
 								[inputType]="'text'"
@@ -108,7 +108,7 @@
 						</div>
 					}
 					<!-- MESSAGE -->
-					<div class="artdv-support-form-wrapper-big">
+					<div class="artdv-support-form-wrapper-big top-order">
 						<span>
 							{{('modules.support.form.fieldNames.message' | translate) + ':' + (opt !== TicketOptionEnum.FEEDBACK ? '*' : '')}}
 						</span>
@@ -117,7 +117,7 @@
 							[formControl]="supportForm.get('message') | controlCast"
 							[fieldName]="'modules.support.form.fieldNames.message' | translate"
 							[placeholder]="'modules.support.form.placeholders.message-' + opt | translate"
-							[rows]="20"
+							[rows]="10"
 							[maxLength]="messageLength+1"
 						></artdv-textareainput>
 						@if (supportForm.get('message')?.value.length <= messageLength) {
@@ -129,7 +129,7 @@
 					<!-- TERM (FEEDBACK)-->
 					@if (opt === TicketOptionEnum.FEEDBACK) {
 						<div
-							class="artdv-support-form-wrapper-mid"
+							class="artdv-support-form-wrapper-mid top-order"
 							id="artdv-support-checkbox"
 						>
 							<input
@@ -144,7 +144,7 @@
 			</form>
 			<!-- INFORMATION PANEL -->
 			@if (opt !== '') {
-				<div class="artdv-support-hint">
+				<div class="artdv-support-hint top-order">
 					<div class="artdv-support-hint-wrapper">
 						<ng-container *artdvVar="('modules.support.warning.text' | translate) as warningText">
 							<span>{{warningText[0]}}</span>
@@ -180,7 +180,7 @@
 
 			<!-- BUTTON PANEL -->
 			@if (opt !== '') {
-				<div class="artdv-support-button-wrapper">
+				<div class="artdv-support-button-wrapper top-order">
 					@if (opt !== TicketOptionEnum.FEEDBACK) {
 						<a
 							[attr.tabindex]="0"
