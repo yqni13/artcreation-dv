@@ -64,6 +64,7 @@
                 "title": {
                     "category": "Kategorie",
                     "create": "Ressource hinzufügen",
+                    "found": "gefundene Ressourcen",
                     "list": "Ressourcen Management",
                     "update": "Ressource bearbeiten"
                 }
@@ -92,6 +93,7 @@
                 "placeholder-title": "\"Was soll ich aussagen?\"",
                 "title": {
                     "create": "Kunstwerk hinzufügen",
+                    "found": "gefundene Kunstwerke",
                     "list": "Galerie Management",
                     "update": "Kunstwerk bearbeiten"
                 }
@@ -120,6 +122,7 @@
                 },
                 "title": {
                     "create": "News-Artikel hinzufügen",
+                    "found": "gefundene News",
                     "list": "News Management",
                     "update": "News-Artikel bearbeiten"
                 }
@@ -353,8 +356,8 @@
             "art-medium": {
                 "CANVAS": "Leinwand",
                 "OTHER": "Sonstiges",
-                "WOOD": "Holz",
-                "PRINT": "Leinwanddruck vom Original"
+                "PRINT": "Leinwanddruck vom Original",
+                "WOOD": "Holz"
             },
             "art-technique": {
                 "ACRYLIC": "Acryl",

@@ -1,8 +1,18 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2027/01/01}$
+
+$\textsf{[v3.0.5\ =>\ {\textbf{\color{brown}v3.0.8}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + responsive display of admin menu on devices between tablet landscape and desktop
+  + admin filterbar by additionally displaying number of shown elements
+- $\textsf{\color{red}Bugfix:}$ Admin filter sets work now as expected. [Before: One filter input was overwritten by entering the other filter due to using the wrong base-list.]
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/27}$
 
-$\textsf{[v3.0.2\ =>\ {\textbf{\color{brown}v3.0.5}]}}$ app
+$\textsf{[v3.0.2\ =>\ v3.0.5]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated
   + set textarea resizing property to enable vertical resize only
   + monitoring meta data

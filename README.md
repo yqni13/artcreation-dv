@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{goldenrod}{ARTCREATION-DV}}$
-### $\textsf{\color{brown}{v3.0.5}}$
+### $\textsf{\color{brown}{v3.0.8}}$
 
 <br><br>
 
@@ -34,7 +34,7 @@ For testing purposes, one instance runs on env:stag, while the live version runs
 ### $\textsf{\color{teal}Prerequisites}$
 
 - Angular v22+
-- node: v24+
+- node: v26+
 - Cloudstorage (R2 Object Storage)
 - Betterstack Telemetry (logging)
 
@@ -305,11 +305,11 @@ $ npm run lint
 
 ### $\textsf{\color{forestgreen}last update:}$
 
-$\textsf{[v3.0.2\ =>\ {\textbf{\color{brown}v3.0.5}]}}$ app
+$\textsf{[v3.0.5\ =>\ {\textbf{\color{brown}v3.0.8}]}}$ app
 - $\textsf{\color{orange}Patch:}$ Updated
-  + set textarea resizing property to enable vertical resize only
-  + monitoring meta data
-- $\textsf{\color{red}Bugfix:}$ Display of scroll-to-top btn works now as expected. [Before: Scroll-to-top button was higher in order to "support" form and hiding elements.]
+  + responsive display of admin menu on devices between tablet landscape and desktop
+  + admin filterbar by additionally displaying number of shown elements
+- $\textsf{\color{red}Bugfix:}$ Admin filter sets work now as expected. [Before: One filter input was overwritten by entering the other filter due to using the wrong base-list.]
 
 <br>
 
