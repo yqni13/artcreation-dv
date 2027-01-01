@@ -1,6 +1,6 @@
 <nav class="artdv-nav-bar">
 	<ul>
-		@if (!isMobileMode) {
+		@if (!device.isMobile()) {
 			<li>
 				<img
 					[attr.aria-disabled]="true"
@@ -20,8 +20,8 @@
 						routerLink="{{ route.path }}"
 						routerLinkActive="artdv-active-route"
 					>
-						{{!isMobileMode ? ('common.navigation.' + (route.data?.['title']) | translate) : ''}}
-						@if (isMobileMode) {
+						{{!device.isMobile() ? ('common.navigation.' + (route.data?.['title']) | translate) : ''}}
+						@if (device.isMobile()) {
 							<i class="{{route.data?.['icon']}}"></i>
 						}
 					</span>

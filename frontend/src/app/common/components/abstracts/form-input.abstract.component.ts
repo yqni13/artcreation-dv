@@ -24,6 +24,7 @@ export class AbstractInputComponent implements ControlValueAccessor, OnInit, OnD
     private subscription$ = new Subscription();
 
     ngOnInit() {
+        // TODO: should be removed if every input comp handles value change itself...
         this.subscription$ = this.formControl().valueChanges.subscribe(change => {
             this.byChange.emit(change);
         })

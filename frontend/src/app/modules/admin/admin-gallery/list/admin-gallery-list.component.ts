@@ -1,9 +1,9 @@
-import { Component, inject, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, computed, inject, OnInit, signal } from "@angular/core";
 import { GalleryAPIService } from "../../../../api/services/gallery.api.service";
 import { GalleryItem } from "../../../../api/interfaces/gallery-response.interface";
 import { CRUDMode } from "../../../../shared/enums/crud-mode.enum";
 import { FormControl } from "@angular/forms";
-import { ArtGenre } from "../../../../shared/enums/art-genre.enum";
+import { ALL_GENRE, ArtGenre, AdminArtGenre } from "../../../../shared/enums/art-genre.enum";
 import { AdminRoute } from "../../../../api/routes/admin.route.enum";
 import { filter, tap } from "rxjs";
 import { AdminListImportsModule } from "../../../../common/helper/admin-list.imports.helper";
@@ -15,16 +15,19 @@ import { AbstractAdminListComponent } from "../../../../common/components/abstra
         ...AdminListImportsModule
     ],
     templateUrl: './admin-gallery-list.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: '../../admin.component.scss'
 })
 export class AdminGalleryListComponent extends AbstractAdminListComponent implements OnInit {
 
     private readonly galleryApi = inject(GalleryAPIService);
 
-    protected galleryList: GalleryItem[] = [];
-    protected modifiedList: GalleryItem[] = [];
-    protected readonly GenreOptionEnum = { ...ArtGenre, ALL: 'all' };
+    protected readonly GenreOptionEnum = { ...ArtGenre, ALL: 'all' } as const;
+
+    private readonly genre = signal<AdminArtGenre>(ALL_GENRE);
+    protected readonly currGenre = computed<AdminArtGenre>(() => this.genre());
+    private readonly galleryList = signal<GalleryItem[]>([]);
+    private readonly modifiedList = signal<GalleryItem[]>([]);
+    protected readonly currList = computed<GalleryItem[]>(() => this.modifiedList());
 
     constructor() {
         super();
@@ -41,7 +44,7 @@ export class AdminGalleryListComponent extends AbstractAdminListComponent implem
             })
         ).subscribe();
 
-        this.onSearchSubmit(true);
+        this.initGallery();
         this.initEdit();
     }
 
@@ -60,56 +63,50 @@ export class AdminGalleryListComponent extends AbstractAdminListComponent implem
         })
     }
 
-    onGenreChange(event: unknown) {
-        const searchText = this.searchForm.get('searchText')?.value;
-        if(searchText !== '') {
-            this.filterListBySearchText(searchText);
-        } else {
-            this.modifiedList = this.galleryList;
-        }
-
-        const genre = ((event as Event).target as HTMLInputElement)?.value ?? 'all';
-        if(genre !== this.GenreOptionEnum.ALL) {
-            this.modifiedList = this.modifiedList.filter(data => data.art_genre === genre)
-        }
+    private initGallery() {
+        this.isLoadingResponse = true;
+        this.galleryApi.sendGetAllRequest().subscribe(data => {
+            this.galleryList.set(data.body?.body.data ?? []);
+            this.modifiedList.set(this.galleryList());
+        });
     }
 
-    onSearchSubmit(initial = false) {
-        const searchText = this.searchForm.get('searchText')?.value ?? '';
-        if(searchText === '') {
-            if(initial) {
-                // Need db call only at initialization.
-                this.isLoadingResponse = true;
-                this.galleryApi.sendGetAllRequest().subscribe(data => {
-                    this.galleryList = data.body?.body.data ?? [];
-                    this.modifiedList = this.galleryList;
-                });
-            } else {
-                this.modifiedList = this.galleryList;
-                return;
-            }
+    onGenreChange(event?: unknown) {
+        let searchText = '';
+        if (event) {
+            searchText = this.searchForm.get('searchText')?.value;
+            this.genre.set((((event as Event)?.target as HTMLInputElement)?.value as AdminArtGenre) ?? (event as AdminArtGenre));
+        }
+
+        if (this.currGenre() === ALL_GENRE) {
+            this.modifiedList.set(this.galleryList());
         } else {
+            this.modifiedList.set(this.galleryList().filter(data => data.art_genre === this.currGenre()));
+        }
+
+        if(searchText !== '') {
             this.filterListBySearchText(searchText);
         }
     }
 
     filterListBySearchText(searchText: string) {
         searchText = searchText.toLowerCase();
-        this.modifiedList = this.galleryList.filter((data) => 
+        this.onGenreChange();
+        this.modifiedList.set(this.modifiedList().filter((data) => 
             (data.reference_nr).toLowerCase().includes(searchText) ||
             data.title?.toLowerCase().includes(searchText) ||
             data.dimensions.toLowerCase().includes(searchText) ||
             data.art_medium.toLowerCase().includes(searchText) ||
             data.art_technique.toLowerCase().includes(searchText) ||
             String(data.publication_year).toLowerCase().includes(searchText)
-        );
+        ));
     }
 
     navigateToUpdateItem(id: string) {
         const data = {
             mode: CRUDMode.UPDATE,
             entryId: id,
-            refNr: (this.galleryList.find(data => data.gallery_id === id))?.reference_nr
+            refNr: (this.galleryList().find(data => data.gallery_id === id))?.reference_nr
         }
         this.dataSharing.setSharedData(data);
         this.router.navigate([`admin${AdminRoute.GALLERY}/${data.refNr}`])

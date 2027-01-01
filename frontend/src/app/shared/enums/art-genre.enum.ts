@@ -1,10 +1,12 @@
-export type ArtGenre = 'abstract' | 'creative' | 'nature' | 'people' | 'pouring' | 'spiritual';
+export enum ArtGenre {
+    ABSTRACT = 'abstract',
+    CREATIVE = 'creative',
+    NATURE = 'nature',
+    PEOPLE = 'people',
+    POURING = 'pouring',
+    SPIRITUAL = 'spiritual',
+}
 
-export const ArtGenre = {
-    ABSTRACT: 'abstract' as ArtGenre,
-    CREATIVE: 'creative' as ArtGenre,
-    NATURE: 'nature' as ArtGenre,
-    PEOPLE: 'people' as ArtGenre,
-    POURING: 'pouring' as ArtGenre,
-    SPIRITUAL: 'spiritual' as ArtGenre,
-};
+export const ALL_GENRE = 'all' as const;
+
+export type AdminArtGenre = ArtGenre | typeof ALL_GENRE;

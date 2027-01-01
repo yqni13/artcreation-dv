@@ -1,13 +1,13 @@
-import { AfterViewInit, Component, ElementRef, OnInit, inject, viewChild, ChangeDetectionStrategy } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnInit, inject, viewChild } from "@angular/core";
 import { NavigationService } from "../../../shared/services/navigation.service";
 import { NavigationEnd, Route, Router, RouterEvent, RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { ThemeOption } from "../../../shared/enums/theme-option.enum";
-import _ from 'underscore';
 import { TranslateModule } from "@ngx-translate/core";
 import { filter } from "rxjs";
 import { AuthService } from "../../../shared/services/auth.service";
 import { ThemeHandlerService } from "../../../shared/services/theme-handler.service";
+import { DeviceService } from "../../../shared/services/device.service";
 
 @Component({
     selector: 'artdv-navigation',
@@ -17,7 +17,6 @@ import { ThemeHandlerService } from "../../../shared/services/theme-handler.serv
         TranslateModule
     ],
     templateUrl: './navigation.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './navigation.component.scss'
 })
 export class NavigationComponent implements OnInit, AfterViewInit {
@@ -26,15 +25,12 @@ export class NavigationComponent implements OnInit, AfterViewInit {
     private readonly auth = inject(AuthService);
     private readonly navigation = inject(NavigationService);
     private readonly themeHandler = inject(ThemeHandlerService);
+    protected readonly device = inject(DeviceService);
 
     private readonly themeModeIcon = viewChild<ElementRef>('themeModeIcon');
 
     protected routes: Route[] = [];
     protected selectedTheme: ThemeOption = this.themeHandler.checkThemeSettings();;
-    protected isMobileMode = false;
-
-    private maxMobileWidth = 1024;
-    private window = document.defaultView;;
 
     constructor () {
         this.themeHandler.setThemeSettings(this.selectedTheme);
@@ -49,25 +45,6 @@ export class NavigationComponent implements OnInit, AfterViewInit {
 
     ngOnInit() {
         this.routes = this.getRoutes();
-
-        if(this.window?.screen !== undefined) {
-            this.setNavWidthDynamically(this.window.screen.width);
-            this.setNavWidthDynamically(document.body.clientWidth);        
-        }
-
-        // adapt to device screen resolution
-        const screenWidthRequestSlowedDown = _.debounce( () => {
-            if(this.window) {
-                this.setNavWidthDynamically(this.window?.screen.width);
-            }
-        }, 250)
-        this.window?.addEventListener("resize", screenWidthRequestSlowedDown, false);
-
-        // adapt to zoom level
-        const clientWidthRequestSlowedDown = _.debounce( () => {
-            this.setNavWidthDynamically(document.body.clientWidth);
-        }, 250)
-        this.window?.addEventListener("resize", clientWidthRequestSlowedDown, false);
     }
     
     ngAfterViewInit() {
@@ -78,17 +55,6 @@ export class NavigationComponent implements OnInit, AfterViewInit {
 
     private getRoutes(): Route[] {
         return this.navigation.getNavigationRoutes();
-    }
-
-    private setNavWidthDynamically(width: number): void {
-        // sets data attribute for body and in media.scss style settings are applied
-        if(width > this.maxMobileWidth) {
-            document.body.setAttribute("data-nav", 'desktopMode');
-            this.isMobileMode = false;
-        } else {
-            document.body.setAttribute("data-nav", 'mobileMode');
-            this.isMobileMode = true;
-        }
     }
 
     protected setTheme() {

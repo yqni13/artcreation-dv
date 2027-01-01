@@ -49,11 +49,6 @@ div {
         cursor: pointer;
     }
 
-    .artdv-anchor {
-        font-size: clamp(19px, 3vw, 33px);
-        text-transform: uppercase;
-    }
-
     .artdv-admin-option-description {
         position: absolute;
         display: flex;
@@ -88,40 +83,31 @@ div {
     cursor: pointer;
     border-bottom: 2px solid var(--theme-contrast-anchor);
     
-    &:hover {
-        .artdv-admin-logout-wrapper {
-            background-color: var(--theme-secondary-color);
-            i,
-            span {
-                color: var(--theme-body-text);
-            }
-        }
-    }
-    
     .artdv-admin-logout-wrapper {
-        align-items: center;
-        padding: sass.$space15 sass.$space25;
+        padding: 16px 24px;
         border-radius: 5px;
         backdrop-filter: brightness(0.2);
-
-        .artdv-admin-logout-icon {
-            margin-right: sass.$space5;
+        .artdv-admin-logout-container {
+            align-items: center;
             i {
-                width: 35px;
-                height: 35px;
+                $size: 32px;
+                width: $size;
+                height: $size;
+                margin-right: 4px;
+            }
+            i,
+            span {
+                font-weight: bold;
+                color: var(--theme-contrast-anchor);
+                text-transform: uppercase;
             }
         }
-        .artdv-admin-logout-label {
-            font-size: sass.$font-footer-header;
-        }
-        
-        i,
-        span {
-            font-weight: bold;
-            color: var(--theme-contrast-anchor);
-            text-transform: uppercase;
-        }
     }
+}
+
+.artdv-anchor {
+    font-size: 1.75rem;
+    text-transform: uppercase;
 }
 
 .artdv-logout-darkMode {
@@ -143,7 +129,7 @@ div {
     .artdv-admin-specific-list-filterbar {
         justify-content: center;
         width: 100%;
-        margin: 0 0 sass.$space50 0;
+        margin: 0 0 12px 0;
 
         .artdv-admin-specific-list-select-wrapper {
             margin-right: sass.$space25;
@@ -199,6 +185,11 @@ div {
             a {
                 display: flex;
                 align-items: center;
+                i {
+                    $size: 25px;
+                    width: $size;
+                    height: $size;
+                }
             }
         }
 
@@ -206,10 +197,6 @@ div {
             border: 2px solid var(--theme-snackbar-error);
             a {
                 color: var(--theme-snackbar-error);
-                i {
-                    width: 25px;
-                    height: 25px;
-                }
             }
         }
 
@@ -224,6 +211,22 @@ div {
             border: 2px solid var(--theme-snackbar-warning);
             a {
                 color: var(--theme-snackbar-warning);
+            }
+        }
+    }
+
+    .artdv-admin-number-wrapper {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 32px;
+        .artdv-admin-number-container {
+            font-weight: 400;
+            font-size: 0.75rem;
+            span {
+                opacity: .65;
+            }
+            span:nth-of-type(1) {
+                margin-right: 5px;
             }
         }
     }

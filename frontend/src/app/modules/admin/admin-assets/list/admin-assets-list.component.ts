@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, inject, OnInit, signal, computed } from "@angular/core";
 import { AdminListImportsModule } from "../../../../common/helper/admin-list.imports.helper";
 import { AbstractAdminListComponent } from "../../../../common/components/abstracts/admin-list.abstract.component";
 import { FormControl } from "@angular/forms";
@@ -6,7 +6,7 @@ import { filter, tap } from "rxjs";
 import { CRUDMode } from "../../../../shared/enums/crud-mode.enum";
 import { AdminRoute } from "../../../../api/routes/admin.route.enum";
 import { AssetsItem } from "../../../../api/interfaces/assets.response.interface";
-import { AssetsCategory } from "../../../../shared/enums/assets-category.enum";
+import { AdminAssetsCategory, ALL_CATEGORY, AssetsCategory } from "../../../../shared/enums/assets-category.enum";
 import { AssetsAPIService } from "../../../../api/services/assets.api.service";
 
 @Component({
@@ -15,16 +15,19 @@ import { AssetsAPIService } from "../../../../api/services/assets.api.service";
         ...AdminListImportsModule
     ],
     templateUrl: './admin-assets-list.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: '../../admin.component.scss'
 })
 export class AdminAssetsListComponent extends AbstractAdminListComponent implements OnInit {
 
     private readonly assetsApi = inject(AssetsAPIService);
 
-    protected assetsList: AssetsItem[] = [];
-    protected modifiedList: AssetsItem[] = [];
-    protected readonly AssetsCategoryEnum = { ...AssetsCategory, ALL: 'all' };
+    protected readonly AssetsCategoryEnum = { ...AssetsCategory, ALL: 'all' } as const;
+
+    private readonly category = signal<AdminAssetsCategory>(ALL_CATEGORY);
+    protected readonly currCategory = computed<AdminAssetsCategory>(() => this.category());
+    private readonly assetsList = signal<AssetsItem[]>([]);
+    private readonly modifiedList = signal<AssetsItem[]>([]);
+    protected readonly currList = computed<AssetsItem[]>(() => this.modifiedList());
 
     constructor() {
         super();
@@ -41,7 +44,7 @@ export class AdminAssetsListComponent extends AbstractAdminListComponent impleme
             })
         ).subscribe();
 
-        this.onSearchSubmit(true);
+        this.initAssets();
         this.initEdit();
     }
 
@@ -60,47 +63,41 @@ export class AdminAssetsListComponent extends AbstractAdminListComponent impleme
         })
     }
 
-    onCategoryChange(event: unknown) {
-        const searchText = this.searchForm.get('searchText')?.value;
-        if(searchText !== '') {
-            this.filterListBySearchText(searchText);
-        } else {
-            this.modifiedList = this.assetsList;
-        }
-
-        const category = ((event as Event).target as HTMLInputElement)?.value ?? 'all';
-        if(category !== this.AssetsCategoryEnum.ALL) {
-            this.modifiedList = this.modifiedList.filter(data => data.category === category);
-        }
+    private initAssets() {
+        this.isLoadingResponse = true;
+        this.assetsApi.sendGetAllRequest().subscribe(data => {
+            this.assetsList.set(data.body?.body.data ?? []);
+            this.modifiedList.set(this.assetsList());
+        });
     }
 
-    onSearchSubmit(initial = false) {
-        const searchText = this.searchForm.get('searchText')?.value ?? '';
-        if(searchText === '') {
-            if(initial) {
-                // need db call only at initialization
-                this.isLoadingResponse = true;
-                this.assetsApi.sendGetAllRequest().subscribe(data => {
-                    this.assetsList = data.body?.body.data ?? [];
-                    this.modifiedList = this.assetsList;
-                });
-            } else {
-                this.modifiedList = this.assetsList;
-                return;
-            }
+    onCategoryChange(event?: unknown) {
+        let searchText = '';
+        if (event) {
+            searchText = this.searchForm.get('searchText')?.value;
+            this.category.set((((event as Event)?.target as HTMLInputElement)?.value as AdminAssetsCategory) ?? (event as AdminAssetsCategory));
+        }
+
+        if(this.currCategory() === ALL_CATEGORY) {
+            this.modifiedList.set(this.assetsList());
         } else {
+            this.modifiedList.set(this.assetsList().filter(data => data.category === this.currCategory()));
+        }
+
+        if(searchText !== '') {
             this.filterListBySearchText(searchText);
         }
     }
 
     filterListBySearchText(searchText: string) {
         searchText = searchText.toLowerCase();
-        this.modifiedList = this.assetsList.filter((data) => 
+        this.onCategoryChange();
+        this.modifiedList.set(this.modifiedList().filter((data) => 
             (data.location ?? '').toLowerCase().includes(searchText) ||
             data.datetime.toString().includes(searchText) ||
             data.created_on.toString().includes(searchText) ||
             data.last_modified.toString().includes(searchText)
-        );
+        ));
     }
 
     navigateToUpdateItem(id: string) {
