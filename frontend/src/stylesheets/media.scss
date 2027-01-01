@@ -450,11 +450,9 @@
         width: calc(100% - var(--view-nav-width));
         margin: 0 0 0 var(--view-nav-width);
     }
-
     .artdv-author {
         width: calc(100% - var(--view-nav-width));
     }
-
     .artdv-about {
         p {
             margin: 0 5%;
@@ -512,7 +510,6 @@
             }
         }
     }
-
     .artdv-home {
         header {
             background-position: 27.5%;
@@ -521,7 +518,6 @@
             height: 70vh;
         }
     }
-
     .artdv-admin {
         .artdv-admin-content {
             flex-direction: row;
@@ -548,7 +544,6 @@
             aspect-ratio: 16/10;
         }
     }
-
     .artdv-adminassetsdetail,
     .artdv-admingallerydetail,
     .artdv-adminnewsdetail {
@@ -566,7 +561,6 @@
             }
         }
     }
-
     .artdv-adminassetslist,
     .artdv-adminnewslist,
     .artdv-admingallerylist {
@@ -593,7 +587,6 @@
             }
         }
     }
-
     .artdv-gallerydetails {
         .artdv-gallerydetails-content {
             margin: sass.$comp-padding-medium 0!important;
@@ -607,14 +600,12 @@
             width: 55%!important;
         }
     }
-
     .artdv-faq {
         .artdv-faq-wrapper {
             width: 60vw;
             max-width: 700px;
         }
     }
-
     .artdv-archive {
         .artdv-archive-content {
             margin: sass.$comp-padding-medium;
@@ -633,13 +624,11 @@
             }
         }
     }
-
     .artdv-login {
         .artdv-author {
             bottom: 0;
         }
     }
-
     .artdv-imprint {
         .artdv-imprint-content {
             justify-content: center;
@@ -647,7 +636,6 @@
             max-width: 700px;
         }
     }
-
     .artdv-prints {
         .artdv-prints-overview {
             $padding: sass.$space25;
@@ -680,7 +668,6 @@
             }
         }
     }
-
     .artdv-privacy {
         .artdv-privacy-content {
             justify-content: center;
@@ -688,13 +675,11 @@
             max-width: 700px;
         }
     }
-
     .artdv-selectgalleryitem {
         .artdv-selectgalleryitem-modal-wrapper {
             width: calc(((100vw - (sass.$border-width3 * 2)) / 6) - (sass.$border-width2 * 2) - (sass.$space5 * 2));
         }
     }
-
     .artdv-shipping {
         .artdv-shipping-block {
             h2 {
@@ -720,7 +705,6 @@
             }
         }
     }
-
     .artdv-support {
         .artdv-support-content {
             .artdv-support-category i {
@@ -755,7 +739,6 @@
             }
         }
     }
-
     artdv-carousel {
         .artdv-carousel-wrapper {
             padding: sass.$comp-padding-medium 0;
@@ -781,7 +764,6 @@
             }
         }
     }
-
     .artdv-nav-bar {
         height: 100vh;
         width: var(--view-nav-width);
@@ -797,7 +779,6 @@
             }
         }
     }
-
     artdv-imgpreload {
         .artdv-gallery-cards-wrapper {
             img {
@@ -814,11 +795,9 @@
             }
         }
     }
-
     #artdv-snackbar-container-wrapper {
         margin: sass.$space25;
     }
-
     footer {
         margin: 0 0 0 var(--view-nav-width);
         width: calc(100% - var(--view-nav-width));
@@ -847,8 +826,7 @@
             }
         }
     }
-
-    @media screen and (height > 700px) {
+    @media screen and (height > 1000px) {
         .artdv-admin {
             .artdv-admin-content {
                 flex-direction: column;
@@ -885,8 +863,7 @@
             }
         }
     }
-
-    @media screen and (height <= 700px) {
+    @media screen and (height <= 1000px) {
         .artdv-gallerydetails {
             .artdv-gallerydetails-img {
                 background-position-y: 85%!important;
@@ -917,17 +894,14 @@
             margin: 0!important;
         }
     }
-
     section {
         width: 100vw;
         margin: var(--view-nav-width) 0 0 0;
         min-height: calc(100vh - (var(--view-footer-height) + var(--view-nav-width)))!important;
     }
-
     .artdv-author {
         width: 100%;
     }
-
     .artdv-about {
         p {
             font-size: 14px;
@@ -968,19 +942,36 @@
             }
         }
     }
-
     .artdv-home {
         .artdv-home-news-placeholder {
             height: 60vh;
         }
     }
-
     .artdv-admin {
-        .artdv-author {
-            width: 100%;
+        .artdv-admin-content {
+            flex-direction: column;
+
+            .triple-outer,
+            .triple-inner {
+                width: 100%;
+                border: none;
+                border-top: 2px solid var(--theme-contrast-anchor);
+
+                .artdv-admin-option-description {
+                    padding: calc(sass.$space25 + sass.$space5)!important;
+                }
+            }
+            
+            .artdv-admin-option {
+                .artdv-author {
+                    width: calc(100% - var(--view-nav-width));
+                    a {
+                        font-size: 16px!important;
+                    }
+                }
+            }
         }
     }
-
     .artdv-adminassetsdetail,
     .artdv-admingallerydetail,
     .artdv-adminnewsdetail {
@@ -1000,7 +991,6 @@
             }
         }
     }
-
     .artdv-adminassetslist,
     .artdv-adminnewslist,
     .artdv-admingallerylist {
@@ -1025,7 +1015,6 @@
             }
         }
     }
-
     .artdv-gallery {
         .artdv-gallery-content {
             margin: 50px 5px!important;
@@ -1035,7 +1024,6 @@
             }
         }
     }
-
     .artdv-gallerydetails {
         .artdv-gallerydetails-tools {
             top: calc(var(--view-nav-width) + 15px)!important;
@@ -1061,7 +1049,6 @@
             width: 60%!important;
         }
     }
-
     .artdv-faq {
         .artdv-faq-wrapper {
             width: calc(100% - (sass.$comp-padding-big * 2));
@@ -1071,7 +1058,6 @@
             font-size: clamp(14px, 1.8vw, 17px);
         }
     }
-
     .artdv-archive {
         .artdv-archive-content {
             margin: sass.$comp-padding-medium;
@@ -1080,7 +1066,6 @@
             margin: calc(sass.$comp-padding-small / 2);
         }
     }
-
     .artdv-login {
         section {
             height: calc(100vh - var(--view-nav-width))!important;
@@ -1089,13 +1074,11 @@
             bottom: calc(var(--view-nav-width) * (-1));
         }
     }
-
     .artdv-imprint {
         .artdv-imprint-content {
             margin: sass.$space25 calc(sass.$space50 * 2);
         }
     }
-
     .artdv-prints {
         .artdv-prints-overview {
             $padding: sass.$space25;
@@ -1126,19 +1109,16 @@
             }
         }
     }
-
     .artdv-privacy {
         .artdv-privacy-content {
             margin: sass.$space25 calc(sass.$space50 * 2);
         }
     }
-
     .artdv-selectgalleryitem {
         .artdv-selectgalleryitem-modal-wrapper {
             width: calc(((100vw - (sass.$border-width3 * 2)) / 5) - (sass.$border-width2 * 2) - (sass.$space5 * 2));
         }
     }
-
     .artdv-shipping {
         p,
         li {
@@ -1151,7 +1131,6 @@
             }
         }
     }
-
     .artdv-support {
         .artdv-support-content {
             .artdv-support-category i {
@@ -1184,7 +1163,6 @@
             }
         }
     }
-
     artdv-carousel {
         .artdv-carousel-wrapper {
             padding: sass.$comp-padding-small 0;
@@ -1210,7 +1188,6 @@
             }
         }
     }
-
     artdv-imgfullscale {
         $border-img: 5px;
         $padding-img: 5px;
@@ -1224,7 +1201,6 @@
             }
         }
     }
-
     artdv-imgpreload {
         .artdv-gallery-cards-wrapper {
             img {
@@ -1240,7 +1216,6 @@
             }
         }
     }
-
     .artdv-nav-bar {
         height: var(--view-nav-width)!important;
         width: 100%!important;
@@ -1252,11 +1227,10 @@
             padding: 0;
 
             li {
-                padding: calc(sass.$comp-padding-small / 2) 4vw;
+                padding: calc(sass.$comp-padding-small / 2) 24px;
             }
         }
     }
-
     footer {
         margin: 0;
         width: 100vw;
@@ -1298,7 +1272,6 @@
             }
         }
     }
-    
     @media screen and (height > 700px) {
         .artdv-gallerydetails {
             .artdv-gallerydetails-img {
@@ -1327,7 +1300,6 @@
         $modified-nav-height: 450px;
         min-height: calc(100vh - $modified-nav-height - var(--view-nav-width))!important;
     }
-
     .artdv-about {
         .artdv-about-content {
             .artdv-about-indented > div {
@@ -1373,7 +1345,6 @@
             }
         }
     }
-
     .artdv-home {
         header {
             background-position: 33%;
@@ -1382,7 +1353,6 @@
             height: 50vh;
         }
     }
-
     .artdv-admin {
         .artdv-admin-content {
             flex-direction: column;
@@ -1395,7 +1365,6 @@
             }
         }
     }
-
     .artdv-adminassetsdetail,
     .artdv-admingallerydetail,
     .artdv-adminnewsdetail {
@@ -1415,7 +1384,6 @@
             }
         }
     }
-
     .artdv-adminassetslist,
     .artdv-adminnewslist,
     .artdv-admingallerylist {
@@ -1459,7 +1427,6 @@
             }
         }
     }
-
     .artdv-gallerydetails {
         .artdv-gallerydetails-img {
             height: 100vh!important;
@@ -1470,7 +1437,6 @@
             width: 70%!important;
         }
     }
-
     .artdv-faq {
         .artdv-faq-wrapper {
             width: calc(100% - (sass.$comp-padding-medium * 2));
@@ -1480,7 +1446,6 @@
             font-size: clamp(14px, 1.8vw, 17px);
         }
     }
-
     .artdv-archive {
         .artdv-archive-content {
             margin: sass.$comp-padding-medium;
@@ -1498,13 +1463,11 @@
             }
         }
     }
-
     .artdv-imprint {
         .artdv-imprint-content {
             font-size: 14px;
         }
     }
-
     .artdv-prints {
         .artdv-prints-overview {
             $padding: sass.$space25;
@@ -1540,19 +1503,16 @@
             }
         }
     }
-
     .artdv-privacy {
         .artdv-privacy-content {
             font-size: 14px;
         }
     }
-
     .artdv-selectgalleryitem {
         .artdv-selectgalleryitem-modal-wrapper {
             width: calc(((100vw - (sass.$border-width3 * 2)) / 4) - (sass.$border-width2 * 2) - (sass.$space5 * 2));
         }
     }
-
     .artdv-shipping {
         p,
         li {
@@ -1585,7 +1545,6 @@
             }
         }
     }
-
     .artdv-support {
         .artdv-support-content {
             .artdv-support-category i {
@@ -1603,7 +1562,6 @@
             }
         }
     }
-
     artdv-carousel {
         .artdv-carousel-wrapper {
             padding: sass.$comp-padding-medium 0;
@@ -1616,15 +1574,19 @@
             height: 35vw!important;
         }
     }
-
     .artdv-component-snackbar {
         align-items: center!important;
     }
-
     #artdv-snackbar-container-wrapper {
         margin: sass.$space15 0 0 0;
     }
-
+    .artdv-nav-bar {
+        ul {
+            li {
+                padding: calc(sass.$comp-padding-small / 2) 20px;
+            }
+        }
+    }
     footer {
         flex-direction: column-reverse!important;
         .artdv-footer-credits {
@@ -1658,7 +1620,6 @@
             }
         }
     }
-
     @media screen and (height <= 700px) {
         .artdv-gallerydetails {
             .artdv-gallerydetails-img {
@@ -1673,7 +1634,6 @@
     section {
         min-height: calc(100vh - (var(--view-footer-height) + var(--view-nav-width)))!important;
     }
-
     .artdv-about {
         p {
             margin: 0;
@@ -1708,13 +1668,11 @@
             }
         }
     }
-
     .artdv-home {
         .artdv-home-news-placeholder {
             height: 40vh;
         }
     }
-
     .artdv-adminassetsdetail,
     .artdv-admingallerydetail,
     .artdv-adminnewsdetail {
@@ -1732,7 +1690,6 @@
             }
         }
     }
-
     .artdv-adminassetslist,
     .artdv-adminnewslist,
     .artdv-admingallerylist {
@@ -1749,7 +1706,6 @@
             }
         }
     }
-
     .artdv-gallery {
         .artdv-gallery-content {
 
@@ -1758,7 +1714,6 @@
             }
         }
     }
-
     .artdv-gallerydetails {
         .artdv-gallerydetails-img {
             height: 100vh!important;
@@ -1766,7 +1721,6 @@
             background-position-y: -50px!important;
         }
     }
-
     .artdv-contact {
         .artdv-contact-content-wrapper {
             margin: sass.$comp-padding-small!important;
@@ -1780,7 +1734,6 @@
             }
         }
     }
-
     .artdv-archive {
         .artdv-archive-content {
             margin: sass.$comp-padding-small;
@@ -1799,7 +1752,6 @@
             }
         }
     }
-
     .artdv-login {
         .artdv-login-input {
             height: 33vh!important;
@@ -1807,13 +1759,11 @@
             margin: sass.$space25!important;
         }
     }
-
     .artdv-imprint {
         .artdv-imprint-content {
             margin: 0 calc(sass.$space25 * 2) sass.$space25 calc(sass.$space25 * 2);
         }
     }
-
     .artdv-prints {
         .artdv-prints-overview {
             $padding: sass.$space25;
@@ -1841,19 +1791,16 @@
             }
         }
     }
-
     .artdv-privacy {
         .artdv-privacy-content {
             margin: 0 calc(sass.$space25 * 2) sass.$space25 calc(sass.$space25 * 2);
         }
     }
-
     .artdv-selectgalleryitem {
         .artdv-selectgalleryitem-modal-wrapper {
             width: calc(((100vw - (sass.$border-width3 * 2)) / 3) - (sass.$border-width2 * 2) - (sass.$space5 * 2));
         }
     }
-
     .artdv-shipping {
         $responsive-margin: sass.$space25;
         .artdv-shipping-block {
@@ -1881,7 +1828,6 @@
             }
         }
     }
-
     .artdv-support {
         .artdv-support-content {
             .artdv-support-category i {
@@ -1890,7 +1836,6 @@
             }
         }
     }
-
     artdv-carousel {
         .artdv-carousel-wrapper {
             padding: sass.$space25 0;
@@ -1906,7 +1851,6 @@
             bottom: 5px!important;
         }
     }
-
     artdv-imgfullscale {
         .artdv-imgfullscale-wrapper {
             img {
@@ -1918,7 +1862,6 @@
             }
         }
     }
-
     artdv-imgpreload {
         .artdv-gallery-cards-wrapper {
             img {
@@ -1934,16 +1877,17 @@
             }
         }
     }
-
     .artdv-nav-bar {
         ul {
+            li {
+                padding: calc(sass.$comp-padding-small / 2) 12px;
+            }
             i {
-                width: clamp(20px, 5.5vw, 35px);
+                width: clamp(16px, 5.5vw, 35px);
                 aspect-ratio: 1 / 1;
             }
         }
     }
-
     .artdv-component-snackbar {
         top: var(--view-nav-width)!important;
         left: 0!important;

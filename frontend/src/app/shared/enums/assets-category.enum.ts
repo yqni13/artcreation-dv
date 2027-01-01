@@ -1,6 +1,8 @@
-export type AssetsCategory = 'about' | 'artExhibition';
-
-export const AssetsCategory = {
-    PROFILE: 'about' as AssetsCategory,
-    EXH: 'artExhibition' as AssetsCategory
+export enum AssetsCategory {
+    PROFILE = 'about',
+    EXH = 'artExhibition'
 }
+
+export const ALL_CATEGORY = 'all' as const;
+
+export type AdminAssetsCategory = AssetsCategory | typeof ALL_CATEGORY;

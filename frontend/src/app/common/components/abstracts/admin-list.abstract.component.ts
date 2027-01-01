@@ -1,3 +1,5 @@
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { environment } from './../../../../environments/environment';
 import { GalleryRoute } from './../../../api/routes/gallery.route.enum';
 import { BaseRoute } from './../../../api/routes/base.route.enum';
@@ -42,8 +44,6 @@ export abstract class AbstractAdminListComponent implements AfterViewInit, OnDes
     private delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
     // ABSTRACTS
-    abstract onSearchSubmit(initial: boolean): void;
-
     abstract filterListBySearchText(searchText: string): void;
 
     abstract navigateToUpdateItem(id: string): void;
@@ -52,7 +52,6 @@ export abstract class AbstractAdminListComponent implements AfterViewInit, OnDes
     ngAfterViewInit() {
         this.subscriptionHttpObservationError$ = this.httpObservation.errorStatus$.pipe(
             filter((x) => x),
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             tap(async (response: any) => {
                 if(this.auth.getExceptionList().includes(response.error.headers.error)) {
                     await this.delay(500); // delay after snackbar displays
@@ -63,24 +62,29 @@ export abstract class AbstractAdminListComponent implements AfterViewInit, OnDes
         ).subscribe();
     }
 
+    onSearchSubmit() {
+        const searchText = this.searchForm.get('searchText')?.value ?? '';
+        this.filterListBySearchText(searchText);
+    }
+
     onSearchTextChange(event: unknown) {
         this.hasSearchText = event !== '' ? true : false;
-        this.onSearchSubmit(false);
+        this.onSearchSubmit();
     }
 
     removeSearchText() {
         this.searchForm.get('searchText')?.setValue('');
         this.hasSearchText = false;
-        this.onSearchSubmit(false);
+        this.onSearchSubmit();
     }
 
     navigateSearchByKey(event: KeyboardEvent) {
         if(event.key === 'Enter') {
-            this.onSearchSubmit(false);
+            this.onSearchSubmit();
         } else if(event.key === 'Escape') {
             this.hasSearchText = false;
             this.searchForm.get('searchText')?.setValue('');
-            this.onSearchSubmit(false);
+            this.onSearchSubmit();
         }
     }
 

@@ -73,8 +73,16 @@
 				</div>
 			</div>
 		</div>
+		<div class="artdv-admin-number-wrapper">
+			@if (currList().length > 0) {
+				<div class="artdv-admin-number-container">
+					<span>{{('modules.admin.news.title.found' | translate) + ':'}}</span>
+					<span>{{currList().length}}</span>
+				</div>
+			}
+		</div>
 		<div class="artdv-admin-specific-list-list">
-			@for (item of modifiedList; track item) {
+			@for (item of currList(); track item) {
 				<img
 					class="artdv-admin-specific-list-list-element"
 					alt="{{item.title}}"
@@ -84,7 +92,7 @@
 					[attr.aria-disabled]="true"
 				>
 			}
-			@if (!isLoadingResponse && modifiedList.length === 0) {
+			@if (!isLoadingResponse && currList().length === 0) {
 				<div class="artdv-query-placeholder">
 					<span>no data found</span>
 				</div>

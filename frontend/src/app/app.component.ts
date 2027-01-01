@@ -1,3 +1,4 @@
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, Renderer2, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { NavigationComponent } from './common/components/navigation/navigation.component';
@@ -8,6 +9,7 @@ import { CommonModule } from '@angular/common';
 import { LoadingAnimationComponent } from './common/components/animation/loading/loading-animation.component';
 import { AuthService } from './shared/services/auth.service';
 import { NavigationService } from './shared/services/navigation.service';
+import { DeviceService } from './shared/services/device.service';
 
 @Component({
 	selector: 'app-root',
@@ -28,6 +30,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 	private readonly router = inject(Router);
 	private readonly elRef = inject(ElementRef);
 	private readonly renderer2 = inject(Renderer2);
+	private readonly device = inject(DeviceService);
 	private readonly authService = inject(AuthService);
 	private readonly navigate = inject(NavigationService);
 	protected readonly snackbarService = inject(SnackbarMessageService);
@@ -41,6 +44,8 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 	private scrollAnchor!: HTMLElement;
 
 	ngOnInit() {
+		this.device.setDeviceInfo();
+
 		this.router.events.subscribe(e => {
 			if(e instanceof NavigationStart) {
 				this.isNavigating = true;

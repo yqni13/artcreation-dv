@@ -1,5 +1,5 @@
 import { CRUDMode } from './../../../../shared/enums/crud-mode.enum';
-import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, inject, OnDestroy, OnInit, signal, computed } from "@angular/core";
 import { FormControl } from "@angular/forms";
 import { filter, tap } from "rxjs";
 import { NewsItemWGP } from "../../../../api/interfaces/news-response.interface";
@@ -16,7 +16,6 @@ import { FilterNewsService } from '../../../../shared/services/filter-news.servi
         ...AdminListImportsModule
     ],
     templateUrl: './admin-news-list.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: '../../admin.component.scss'
 })
 export class AdminNewsListComponent extends AbstractAdminListComponent implements OnInit, OnDestroy {
@@ -24,9 +23,13 @@ export class AdminNewsListComponent extends AbstractAdminListComponent implement
     private readonly newsApi = inject(NewsAPIService);
     private readonly newsFilter = inject(FilterNewsService);
 
-    protected newsList: NewsItemWGP[] = [];
-    protected modifiedList: NewsItemWGP[] = [];
     protected readonly SortingOptionEnum = SortingOption;
+
+    private readonly sorting = signal<SortingOption>(SortingOption.DESC);
+    readonly currSorting = computed<SortingOption>(() => this.sorting());
+    private readonly newsList = signal<NewsItemWGP[]>([]);
+    private readonly modifiedList = signal<NewsItemWGP[]>([]);
+    readonly currList = computed<NewsItemWGP[]>(() => this.modifiedList());
 
     constructor() {
         super();
@@ -43,7 +46,7 @@ export class AdminNewsListComponent extends AbstractAdminListComponent implement
             })
         ).subscribe();
 
-        this.onSearchSubmit(true);
+        this.initNews();
         this.initEdit();
     }
 
@@ -62,45 +65,37 @@ export class AdminNewsListComponent extends AbstractAdminListComponent implement
         })
     }
 
-    onDateTimeChange(event: unknown) {
-        const sorting = event as SortingOption;
-        const searchText = this.searchForm.get('searchText')?.value;
-        if(searchText !== '') {
-            this.filterListBySearchText(searchText);
-        } else {
-            this.modifiedList = this.newsList;
-        }
-
-        this.modifiedList = this.newsFilter.filterByKeyValue(sorting, this.modifiedList);
+    private initNews() {
+        this.isLoadingResponse = true;
+        this.newsApi.sendGetAllWithGalleryPathsRequest().subscribe(data => {
+            this.newsList.set(data.body?.body.data ?? []);
+            this.modifiedList.set(this.newsList());
+        });
     }
 
-    onSearchSubmit(initial = false) {
-        const searchText = this.searchForm.get('searchText')?.value ?? '';
-        if(searchText === '') {
-            if(initial) {
-                // Need db call only at initialization.
-                this.isLoadingResponse = true;
-                this.newsApi.sendGetAllWithGalleryPathsRequest().subscribe(data => {
-                    this.newsList = data.body?.body.data ?? [];
-                    this.modifiedList = this.newsList;
-                });
-            } else {
-                this.modifiedList = this.newsList;
-                return;
-            }
-        } else {
+    onDateTimeChange(event?: unknown) {
+        let searchText = '';
+        if (event) {
+            searchText = this.searchForm.get('searchText')?.value;
+            this.sorting.set((((event as Event).target as HTMLInputElement)?.value as SortingOption) ?? SortingOption.DESC);
+        }
+
+        this.modifiedList.set(this.newsFilter.filterByKeyValue(this.currSorting(), this.newsList()));
+
+        if(searchText !== '') {
             this.filterListBySearchText(searchText);
         }
     }
 
     filterListBySearchText(searchText: string) {
         searchText = searchText.toLowerCase();
-        this.modifiedList = this.newsList.filter((data) => 
+        this.onDateTimeChange();
+        this.modifiedList.set(this.modifiedList().filter((data) => 
             data.created_on.toString().includes(searchText) ||
             data.last_modified.toString().includes(searchText) ||
             data.title?.toLowerCase().includes(searchText) ||
             data.content?.toLowerCase().includes(searchText)            
-        );
+        ));
     }
 
     navigateToUpdateItem(id: string) {

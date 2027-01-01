@@ -64,6 +64,7 @@
                 "title": {
                     "category": "Category",
                     "create": "add asset",
+                    "found": "found assets",
                     "list": "assets administration",
                     "update": "edit asset"
                 }
@@ -92,6 +93,7 @@
                 "placeholder-title": "\"What shall I represent?\"",
                 "title": {
                     "create": "add artwork",
+                    "found": "found artwork",
                     "list": "gallery administration",
                     "update": "edit artwork"
                 }
@@ -120,6 +122,7 @@
                 },
                 "title": {
                     "create": "add news item",
+                    "found": "found news",
                     "list": "news administration",
                     "update": "edit news item"
                 }
@@ -353,8 +356,8 @@
             "art-medium": {
                 "CANVAS": "Canvas",
                 "OTHER": "Other",
-                "WOOD": "Wood",
-                "PRINT": "Canvas print from original"
+                "PRINT": "Canvas print from original",
+                "WOOD": "Wood"
             },
             "art-technique": {
                 "ACRYLIC": "Acrylic",
